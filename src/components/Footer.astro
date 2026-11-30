@@ -1,0 +1,32 @@
+---
+import { ru } from '../content/ru';
+import { REPO, RELEASES } from '../lib/links';
+---
+
+<footer class="container">
+  <span class="copy">{ru.footer.copyright}</span>
+  <a class="link" href={REPO}>{ru.footer.github}</a>
+  <a class="link" href={RELEASES}>{ru.footer.releases}</a>
+</footer>
+
+<style>
+  footer {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 28px;
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .copy {
+    flex-grow: 1;
+    padding: 12px 0;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

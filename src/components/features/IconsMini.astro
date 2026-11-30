@@ -1,0 +1,19 @@
+---
+import { ru } from '../../content/ru';
+---
+
+<div class="icons" aria-hidden="true">
+  {ru.features.appearance.gradients.map((g) => <span style={`background:${g}`}></span>)}
+</div>
+
+<style>
+  .icons {
+    display: flex;
+    gap: 8px;
+  }
+  span {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+</style>

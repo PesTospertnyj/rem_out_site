@@ -1,0 +1,30 @@
+---
+import { ru } from '../../content/ru';
+const u = ru.features.updates;
+---
+
+<div class="seg" aria-hidden="true">
+  {u.options.map((o, i) => <span class:list={{ on: i === u.active }}>{o}</span>)}
+</div>
+
+<style>
+  .seg {
+    display: flex;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--sf2);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  span {
+    flex: 1;
+    text-align: center;
+    padding: 6px;
+    color: var(--mu);
+  }
+  .on {
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+</style>

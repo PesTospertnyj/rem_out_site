@@ -1,0 +1,22 @@
+---
+import { ru } from '../../content/ru';
+---
+
+<div class="langs" aria-hidden="true">
+  {ru.features.languages.list.map((l) => <span>{l}</span>)}
+</div>
+
+<style>
+  .langs {
+    display: flex;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  span {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--ink);
+  }
+</style>

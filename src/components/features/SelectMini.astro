@@ -1,0 +1,22 @@
+---
+import { ru } from '../../content/ru';
+---
+
+<div class="select" aria-hidden="true">{ru.features.defaultLayout.value}<span>⌄</span></div>
+
+<style>
+  .select {
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  span {
+    color: var(--mu);
+  }
+</style>

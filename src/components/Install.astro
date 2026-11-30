@@ -1,0 +1,64 @@
+---
+import { ru } from '../content/ru';
+---
+
+<section id="install" class="container">
+  <h2 class="section-title">{ru.install.title}</h2>
+  <ol class="steps">
+    {ru.install.steps.map((s) => (
+      <li class="step">
+        <span class="n" aria-hidden="true">{s.n}</span>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .container {
+    padding-bottom: 80px;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+  }
+  .step {
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid var(--bd);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .n {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  h3 {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--mu);
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      padding-bottom: 56px;
+    }
+  }
+</style>

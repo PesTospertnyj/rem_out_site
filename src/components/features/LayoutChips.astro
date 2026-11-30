@@ -1,0 +1,32 @@
+---
+import { ru } from '../../content/ru';
+---
+
+<div class="chips">
+  {ru.features.layouts.list.map((l) => <span class="chip">{l}</span>)}
+  <span class="chip more">{ru.features.layouts.more}</span>
+</div>
+
+<style>
+  .chips {
+    flex: 2 1 520px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  .chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .more {
+    border-color: transparent;
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

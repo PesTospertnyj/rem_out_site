@@ -1,0 +1,209 @@
+---
+import { ru } from '../content/ru';
+import Timeline from './features/Timeline.astro';
+import LayoutChips from './features/LayoutChips.astro';
+import MenuBarMini from './features/MenuBarMini.astro';
+import SelectMini from './features/SelectMini.astro';
+import IconsMini from './features/IconsMini.astro';
+import SegmentedMini from './features/SegmentedMini.astro';
+import LangChips from './features/LangChips.astro';
+import ForgetRow from './features/ForgetRow.astro';
+
+const f = ru.features;
+---
+
+<section id="features" class="container">
+  <h2 class="section-title">{f.title}</h2>
+  <div class="grid">
+    <article class="card accent span2x2">
+      <h3>{f.memory.title}</h3>
+      <p>{f.memory.text}</p>
+      <Timeline />
+    </article>
+
+    <article class="card wide">
+      <div class="wide-text">
+        <h3>{f.layouts.title}</h3>
+        <p>{f.layouts.text}</p>
+      </div>
+      <LayoutChips />
+    </article>
+
+    <article class="card small">
+      <MenuBarMini />
+      <h3>{f.menubar.title}</h3>
+      <p>{f.menubar.text}</p>
+    </article>
+
+    <article class="card small">
+      <SelectMini />
+      <h3>{f.defaultLayout.title}</h3>
+      <p>{f.defaultLayout.text}</p>
+    </article>
+
+    <article class="card small">
+      <IconsMini />
+      <h3>{f.appearance.title}</h3>
+      <p>{f.appearance.text}</p>
+    </article>
+
+    <article class="card small">
+      <SegmentedMini />
+      <h3>{f.updates.title}</h3>
+      <p>{f.updates.text}</p>
+    </article>
+
+    <article class="card privacy span2">
+      <div class="privacy-text">
+        <h3>{f.privacy.title}</h3>
+        <p>{f.privacy.text}</p>
+      </div>
+      <span class="big">{f.privacy.big}</span>
+    </article>
+
+    <article class="card small">
+      <LangChips />
+      <h3>{f.languages.title}</h3>
+      <p>{f.languages.text}</p>
+    </article>
+
+    <article class="card small">
+      <ForgetRow />
+      <h3>{f.forget.title}</h3>
+      <p>{f.forget.text}</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .container {
+    padding-top: 24px;
+    padding-bottom: 80px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    grid-auto-flow: dense;
+    gap: 16px;
+  }
+  .card {
+    min-width: 0;
+    padding: 28px;
+    border-radius: 28px;
+    background: var(--sf);
+    border: 1px solid var(--bd);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .small h3 {
+    margin-top: 6px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .small p,
+  .privacy p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--mu);
+  }
+
+  .span2x2 {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .span2 {
+    grid-column: span 2;
+  }
+
+  .accent {
+    padding: 32px;
+    gap: 14px;
+    background: var(--ac);
+    border-color: transparent;
+    color: var(--on);
+  }
+  .accent h3 {
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .accent p {
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 440px;
+    opacity: 0.95;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+    padding: 32px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    align-items: center;
+  }
+  .wide-text {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wide h3 {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .wide p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--mu);
+  }
+
+  .privacy {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+  }
+  .privacy-text {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .privacy h3 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .big {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--ac);
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      padding-bottom: 56px;
+    }
+    .span2x2,
+    .span2 {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .accent,
+    .wide {
+      padding: 24px;
+    }
+    .accent h3 {
+      font-size: 24px;
+    }
+    .wide h3 {
+      font-size: 22px;
+    }
+    .big {
+      font-size: 36px;
+    }
+  }
+</style>

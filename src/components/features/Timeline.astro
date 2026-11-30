@@ -1,0 +1,47 @@
+---
+import { ru } from '../../content/ru';
+---
+
+<div class="timeline">
+  {ru.features.memory.timeline.map((t) => (
+    <div class="row">
+      <span class="time">{t.time}</span>
+      <span class="app">{t.app}</span>
+      <span class="code">{t.code}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .timeline {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--row);
+    font-size: 15px;
+  }
+  .time {
+    width: 48px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .app {
+    flex-grow: 1;
+    font-weight: 600;
+  }
+  .code {
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: var(--on);
+    color: var(--ac);
+  }
+</style>

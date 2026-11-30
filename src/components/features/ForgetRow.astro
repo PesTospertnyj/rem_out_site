@@ -1,0 +1,25 @@
+---
+import { ru } from '../../content/ru';
+const f = ru.features.forget;
+---
+
+<div class="row" aria-hidden="true">{f.app}<span>{f.button}</span></div>
+
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    font-size: 14px;
+  }
+  span {
+    padding: 3px 10px;
+    border-radius: 7px;
+    background: var(--sf2);
+    font-size: 12px;
+    font-weight: 600;
+  }
+</style>
