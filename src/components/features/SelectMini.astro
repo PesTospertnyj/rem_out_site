@@ -1,8 +1,10 @@
 ---
-import { ru } from '../../content/ru';
+import { getCopy } from '../../i18n';
+
+const t = getCopy(Astro.currentLocale);
 ---
 
-<div class="select" aria-hidden="true">{ru.features.defaultLayout.value}<span>⌄</span></div>
+<div class="select" aria-hidden="true">{t.features.defaultLayout.value}<span>⌄</span></div>
 
 <style>
   .select {

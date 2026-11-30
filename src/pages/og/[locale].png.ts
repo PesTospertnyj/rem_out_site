@@ -1,10 +1,13 @@
 import type { APIRoute } from 'astro';
-import { ru } from '../content/ru';
-import { INTER, h, iconNode, renderSvg, toPng } from '../lib/og';
+import { LOCALES, getCopy } from '../../i18n';
+import { INTER, h, iconNode, renderSvg, toPng } from '../../lib/og';
 
 const C = { bg: '#f5f5f9', sf: '#ffffff', bd: '#e2e1eb', fg: '#0d0c18', mu: '#56566a', ac: '#6d4aff' };
 
-export const GET: APIRoute = async () => {
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+export const GET: APIRoute = async ({ params }) => {
+  const t = getCopy(params.locale);
   const title = { fontFamily: INTER, fontWeight: 800, fontSize: 68, lineHeight: 1.04, letterSpacing: '-0.045em' };
 
   const tree = h(
@@ -13,11 +16,11 @@ export const GET: APIRoute = async () => {
       h({ flexDirection: 'column', width: 660, flexShrink: 0, gap: 28 }, [
         h({ alignItems: 'center', gap: 14 }, [
           iconNode('light', 52),
-          h({ fontFamily: INTER, fontWeight: 800, fontSize: 32, letterSpacing: '-0.02em', color: C.fg }, ru.brand),
+          h({ fontFamily: INTER, fontWeight: 800, fontSize: 32, letterSpacing: '-0.02em', color: C.fg }, t.brand),
         ]),
         h({ flexDirection: 'column' }, [
-          h({ ...title, color: C.fg }, ru.hero.titleStart),
-          h({ ...title, color: C.ac }, ru.hero.titleAccent),
+          h({ ...title, color: C.fg }, t.hero.titleStart),
+          h({ ...title, color: C.ac }, t.hero.titleAccent),
         ]),
       ]),
       h(

@@ -19,18 +19,30 @@
 ## Структура
 
 ```
-src/content/ru.ts      весь копирайт страницы (для en достаточно добавить en.ts с типом Copy)
-src/components/        Header, Hero, Features (+ features/*), Install, Cta, Footer, AppIcon, ThemeToggle
+src/content/           копирайт: en.ts (источник и тип Copy), uk.ts, ru.ts
+src/i18n.ts            список локалей, getCopy(), localePath(), метаданные для hreflang/og:locale
+src/components/        Landing, Header, LangSwitcher, Hero, Features (+ features/*), Install, Cta, Footer, AppIcon, ThemeToggle
 src/layouts/Layout.astro   <head>, SEO, inline-скрипт темы
 src/styles/global.css  токены светлой/тёмной темы и база
 src/lib/               ссылки, версия из GitHub-релиза, геометрия иконки, рендер картинок
-src/pages/             index, а также эндпоинты, генерируемые при сборке:
-                       og.png (1200×630), apple-touch-icon.png (180), favicon.svg, robots.txt
+src/pages/             index.astro (en, /), [locale]/index.astro (/uk/, /ru/) и эндпоинты сборки:
+                       og/[locale].png (1200×630), apple-touch-icon.png (180), favicon.svg, robots.txt
 ```
 
-`og.png`, `apple-touch-icon.png` и `favicon.svg` рисуются при сборке из тех же параметров, что и компонент `AppIcon`
+`og/{en,uk,ru}.png`, `apple-touch-icon.png` и `favicon.svg` рисуются при сборке из тех же параметров, что и компонент `AppIcon`
 (`src/lib/icon.ts`): [satori](https://github.com/vercel/satori) строит SVG, [sharp](https://sharp.pixelplumbing.com) делает PNG.
 Бинарные файлы в репозитории не хранятся.
+
+## Языки
+
+Три версии: английская (по умолчанию, `/`), украинская (`/uk/`) и русская (`/ru/`).
+Автоматического редиректа по языку браузера нет: язык переключается списком в шапке.
+В `<head>` каждой страницы стоят `canonical`, `hreflang` (en, uk, ru, x-default), `og:locale` и своя OG-картинка;
+в sitemap — альтернативные ссылки.
+
+Чтобы поменять текст, правьте `src/content/<язык>.ts`. Структура `uk.ts` и `ru.ts` обязана совпадать с `en.ts`
+(проверяется TypeScript, `npx astro check`). Новый язык: добавьте файл копирайта, запись в `src/i18n.ts`
+(`LOCALES`, `LOCALE_META`) и локаль в `astro.config.mjs` (`i18n` и опции sitemap).
 
 ## Версия приложения
 

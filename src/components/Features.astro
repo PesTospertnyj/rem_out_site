@@ -1,5 +1,5 @@
 ---
-import { ru } from '../content/ru';
+import { getCopy } from '../i18n';
 import Timeline from './features/Timeline.astro';
 import LayoutChips from './features/LayoutChips.astro';
 import MenuBarMini from './features/MenuBarMini.astro';
@@ -9,7 +9,9 @@ import SegmentedMini from './features/SegmentedMini.astro';
 import LangChips from './features/LangChips.astro';
 import ForgetRow from './features/ForgetRow.astro';
 
-const f = ru.features;
+const t = getCopy(Astro.currentLocale);
+
+const f = t.features;
 ---
 
 <section id="features" class="container">

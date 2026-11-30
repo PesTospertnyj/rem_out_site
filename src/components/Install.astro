@@ -1,11 +1,13 @@
 ---
-import { ru } from '../content/ru';
+import { getCopy } from '../i18n';
+
+const t = getCopy(Astro.currentLocale);
 ---
 
 <section id="install" class="container">
-  <h2 class="section-title">{ru.install.title}</h2>
+  <h2 class="section-title">{t.install.title}</h2>
   <ol class="steps">
-    {ru.install.steps.map((s) => (
+    {t.install.steps.map((s) => (
       <li class="step">
         <span class="n" aria-hidden="true">{s.n}</span>
         <h3>{s.title}</h3>

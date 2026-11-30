@@ -1,6 +1,6 @@
-/** Весь копирайт страницы. Для английской версии достаточно добавить en.ts с тем же типом `Copy`. */
-export const ru = {
-  lang: 'ru',
+import type { Copy } from './en';
+
+export const ru: Copy = {
   meta: {
     title: 'RemOut — раскладка для каждого приложения на macOS',
     description:
@@ -16,11 +16,12 @@ export const ru = {
     download: 'Скачать',
     themeToggle: 'Переключить тему',
     label: 'Основная навигация',
+    language: 'Язык',
   },
   hero: {
     badge: 'Утилита для строки меню macOS',
     titleStart: 'Переключайтесь между приложениями,',
-    titleAccent: 'а не раскладками',
+    titleAccent: 'а\u00A0не раскладками',
     text: 'RemOut запоминает раскладку клавиатуры для каждого приложения и восстанавливает её, как только вы к нему возвращаетесь. Любые раскладки macOS и любые их сочетания.',
     download: 'Скачать .dmg',
     github: 'Смотреть на GitHub',
@@ -118,5 +119,3 @@ export const ru = {
     releases: 'Релизы',
   },
 };
-
-export type Copy = typeof ru;

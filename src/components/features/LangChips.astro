@@ -1,9 +1,11 @@
 ---
-import { ru } from '../../content/ru';
+import { getCopy } from '../../i18n';
+
+const t = getCopy(Astro.currentLocale);
 ---
 
 <div class="langs" aria-hidden="true">
-  {ru.features.languages.list.map((l) => <span>{l}</span>)}
+  {t.features.languages.list.map((l) => <span>{l}</span>)}
 </div>
 
 <style>

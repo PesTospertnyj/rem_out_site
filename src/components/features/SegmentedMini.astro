@@ -1,6 +1,8 @@
 ---
-import { ru } from '../../content/ru';
-const u = ru.features.updates;
+import { getCopy } from '../../i18n';
+
+const t = getCopy(Astro.currentLocale);
+const u = t.features.updates;
 ---
 
 <div class="seg" aria-hidden="true">

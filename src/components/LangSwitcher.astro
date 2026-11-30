@@ -1,0 +1,82 @@
+---
+import { LOCALES, LOCALE_META, getCopy, getLocale, localePath } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const t = getCopy(locale);
+const current = LOCALE_META[locale];
+---
+
+<details class="lang">
+  <summary class="ghost" aria-label={`${t.nav.language}: ${current.short}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+    <span aria-hidden="true">{current.short}</span>
+  </summary>
+  <ul>
+    {LOCALES.map((l) => (
+      <li>
+        <a
+          href={localePath(l)}
+          lang={LOCALE_META[l].hreflang}
+          hreflang={LOCALE_META[l].hreflang}
+          aria-current={l === locale ? 'true' : undefined}
+        >
+          {LOCALE_META[l].label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .lang {
+    position: relative;
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg);
+    user-select: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 10;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    min-width: 160px;
+    border-radius: 18px;
+    background: var(--sf);
+    border: 1px solid var(--bd);
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.3);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  a:hover {
+    background: var(--sf2);
+  }
+  a[aria-current='true'] {
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

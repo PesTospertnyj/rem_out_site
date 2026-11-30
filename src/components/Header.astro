@@ -1,23 +1,27 @@
 ---
 import AppIcon from './AppIcon.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { ru } from '../content/ru';
+import LangSwitcher from './LangSwitcher.astro';
+import { getCopy } from '../i18n';
 import { REPO, RELEASES_LATEST } from '../lib/links';
+
+const t = getCopy(Astro.currentLocale);
 ---
 
 <header>
-  <nav aria-label={ru.nav.label}>
+  <nav aria-label={t.nav.label}>
     <a class="brand" href="#top">
       <AppIcon size={34} decorative class="brand-icon" />
-      {ru.brand}
+      {t.brand}
     </a>
     <div class="links">
-      <a class="link" href="#features">{ru.nav.features}</a>
-      <a class="link" href="#install">{ru.nav.install}</a>
-      <a class="link" href={REPO}>{ru.nav.github}</a>
+      <a class="link" href="#features">{t.nav.features}</a>
+      <a class="link" href="#install">{t.nav.install}</a>
+      <a class="link" href={REPO}>{t.nav.github}</a>
     </div>
+    <LangSwitcher />
     <ThemeToggle />
-    <a class="btn" href={RELEASES_LATEST}>{ru.nav.download}</a>
+    <a class="btn" href={RELEASES_LATEST}>{t.nav.download}</a>
   </nav>
 </header>
 

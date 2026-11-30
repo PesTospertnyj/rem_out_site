@@ -1,13 +1,15 @@
 ---
-import { ru } from '../content/ru';
+import { getCopy } from '../i18n';
 import { RELEASES_LATEST } from '../lib/links';
+
+const t = getCopy(Astro.currentLocale);
 ---
 
 <section class="container">
   <div class="box">
-    <h2>{ru.cta.title}</h2>
-    <p>{ru.cta.text}</p>
-    <a class="btn big" href={RELEASES_LATEST}>{ru.cta.button}</a>
+    <h2>{t.cta.title}</h2>
+    <p>{t.cta.text}</p>
+    <a class="btn big" href={RELEASES_LATEST}>{t.cta.button}</a>
   </div>
 </section>
 

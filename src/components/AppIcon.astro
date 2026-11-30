@@ -1,6 +1,8 @@
 ---
 import { ICON_THEMES } from '../lib/icon';
-import { ru } from '../content/ru';
+import { getCopy } from '../i18n';
+
+const t = getCopy(Astro.currentLocale);
 
 interface Props {
   /** Размер в px (геометрия 120×120 масштабируется). Можно переопределить через --size. */
@@ -25,7 +27,7 @@ if (theme !== 'auto') {
   <div
     class="field"
     role={decorative ? undefined : 'img'}
-    aria-label={decorative ? undefined : ru.iconLabel}
+    aria-label={decorative ? undefined : t.iconLabel}
     aria-hidden={decorative ? 'true' : undefined}
   >
     <div class="body"></div>

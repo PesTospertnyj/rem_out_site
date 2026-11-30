@@ -1,12 +1,14 @@
 ---
-import { ru } from '../content/ru';
+import { getCopy } from '../i18n';
 import { REPO, RELEASES } from '../lib/links';
+
+const t = getCopy(Astro.currentLocale);
 ---
 
 <footer class="container">
-  <span class="copy">{ru.footer.copyright}</span>
-  <a class="link" href={REPO}>{ru.footer.github}</a>
-  <a class="link" href={RELEASES}>{ru.footer.releases}</a>
+  <span class="copy">{t.footer.copyright}</span>
+  <a class="link" href={REPO}>{t.footer.github}</a>
+  <a class="link" href={RELEASES}>{t.footer.releases}</a>
 </footer>
 
 <style>

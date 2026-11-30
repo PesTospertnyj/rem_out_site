@@ -1,11 +1,13 @@
 ---
 import AppIcon from './AppIcon.astro';
-import { ru } from '../content/ru';
+import { getCopy } from '../i18n';
 import { REPO, RELEASES_LATEST } from '../lib/links';
 import { getVersion } from '../lib/release';
 
+const t = getCopy(Astro.currentLocale);
+
 const version = await getVersion();
-const h = ru.hero;
+const h = t.hero;
 ---
 
 <section id="top" class="hero">

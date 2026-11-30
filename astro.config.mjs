@@ -13,5 +13,17 @@ const site =
 export default defineConfig({
   site,
   output: 'static',
-  integrations: [sitemap()],
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'uk', 'ru'],
+    routing: { prefixDefaultLocale: false },
+  },
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en-US', uk: 'uk-UA', ru: 'ru-RU' },
+      },
+    }),
+  ],
 });

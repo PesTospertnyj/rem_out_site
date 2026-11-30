@@ -1,13 +1,15 @@
 ---
-import { ru } from '../../content/ru';
+import { getCopy } from '../../i18n';
+
+const t = getCopy(Astro.currentLocale);
 ---
 
 <div class="timeline">
-  {ru.features.memory.timeline.map((t) => (
+  {t.features.memory.timeline.map((entry) => (
     <div class="row">
-      <span class="time">{t.time}</span>
-      <span class="app">{t.app}</span>
-      <span class="code">{t.code}</span>
+      <span class="time">{entry.time}</span>
+      <span class="app">{entry.app}</span>
+      <span class="code">{entry.code}</span>
     </div>
   ))}
 </div>

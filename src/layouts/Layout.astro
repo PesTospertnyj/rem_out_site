@@ -2,16 +2,19 @@
 import '../styles/global.css';
 import latinFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import cyrillicFont from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
-import { ru } from '../content/ru';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, getCopy, getLocale, localePath } from '../i18n';
 
-const { title = ru.meta.title, description = ru.meta.description } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = getCopy(locale);
+const { title = t.meta.title, description = t.meta.description } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+const canonical = new URL(localePath(locale), Astro.site);
+const ogImage = new URL(`/og/${locale}.png`, Astro.site);
+const alternates = LOCALES.map((l) => ({ hreflang: LOCALE_META[l].hreflang, href: new URL(localePath(l), Astro.site) }));
 ---
 
 <!doctype html>
-<html lang={ru.lang}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,6 +37,8 @@ const ogImage = new URL('/og.png', Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath(DEFAULT_LOCALE), Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -41,20 +46,21 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="preload" href={cyrillicFont} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={ru.brand} />
-    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={t.brand} />
+    <meta property="og:locale" content={LOCALE_META[locale].og} />
+    {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_META[l].og} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ru.meta.ogAlt} />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={ru.meta.ogAlt} />
+    <meta name="twitter:image:alt" content={t.meta.ogAlt} />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

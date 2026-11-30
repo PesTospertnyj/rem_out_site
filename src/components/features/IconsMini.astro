@@ -1,9 +1,11 @@
 ---
-import { ru } from '../../content/ru';
+import { getCopy } from '../../i18n';
+
+const t = getCopy(Astro.currentLocale);
 ---
 
 <div class="icons" aria-hidden="true">
-  {ru.features.appearance.gradients.map((g) => <span style={`background:${g}`}></span>)}
+  {t.features.appearance.gradients.map((g) => <span style={`background:${g}`}></span>)}
 </div>
 
 <style>

@@ -1,6 +1,8 @@
 ---
-import { ru } from '../../content/ru';
-const m = ru.features.menubar;
+import { getCopy } from '../../i18n';
+
+const t = getCopy(Astro.currentLocale);
+const m = t.features.menubar;
 ---
 
 <div class="bar" aria-hidden="true"><span class="code">{m.code}</span>{m.time}</div>

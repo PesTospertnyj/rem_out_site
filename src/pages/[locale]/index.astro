@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Landing from '../../components/Landing.astro';
+import { LOCALES, DEFAULT_LOCALE } from '../../i18n';
+
+// Английская версия живёт в корне (pages/index.astro), остальные — /uk/ и /ru/.
+export const getStaticPaths = (() =>
+  LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map((locale) => ({
+    params: { locale },
+  }))) satisfies GetStaticPaths;
+---
+
+<Landing />
