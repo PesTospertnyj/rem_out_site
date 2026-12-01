@@ -1,67 +1,67 @@
-# RemOut — лендинг
+# RemOut — landing page
 
-Статический сайт на [Astro](https://astro.build) для macOS-утилиты [RemOut](https://github.com/PesTospertnyj/rem_out):
-она запоминает раскладку клавиатуры для каждого приложения и восстанавливает её при переключении.
+A static [Astro](https://astro.build) site for [RemOut](https://github.com/PesTospertnyj/rem_out), a macOS menu bar utility
+that remembers the keyboard layout for each app and restores it when you switch back.
 
-Без UI-фреймворков и Tailwind: обычный CSS с переменными, JS только для переключателя темы.
+No UI frameworks, no Tailwind: plain CSS with custom properties. JavaScript is used only for the theme toggle.
 
-## Команды
+## Commands
 
-| Команда           | Действие                                   |
-| :---------------- | :----------------------------------------- |
-| `npm install`     | Установить зависимости                     |
-| `npm run dev`     | Dev-сервер на `localhost:4321`             |
-| `npm run build`   | Собрать статику в `./dist/`                |
-| `npm run preview` | Посмотреть собранный сайт локально         |
+| Command           | Action                                  |
+| :---------------- | :-------------------------------------- |
+| `npm install`     | Install dependencies                    |
+| `npm run dev`     | Start the dev server on `localhost:4321` |
+| `npm run build`   | Build the static site into `./dist/`    |
+| `npm run preview` | Preview the production build locally    |
 
-Нужен Node.js ≥ 22.23.4.
+Requires Node.js ≥ 22.23.4.
 
-## Структура
+## Project structure
 
 ```
-src/content/           копирайт: en.ts (источник и тип Copy), uk.ts, ru.ts
-src/i18n.ts            список локалей, getCopy(), localePath(), метаданные для hreflang/og:locale
+src/content/           copy: en.ts (source of truth and the Copy type), uk.ts, ru.ts
+src/i18n.ts            locale list, getCopy(), localePath(), metadata for hreflang/og:locale
 src/components/        Landing, Header, LangSwitcher, Hero, Features (+ features/*), Install, Cta, Footer, AppIcon, ThemeToggle
-src/layouts/Layout.astro   <head>, SEO, inline-скрипт темы
-src/styles/global.css  токены светлой/тёмной темы и база
-src/lib/               ссылки, версия из GitHub-релиза, геометрия иконки, рендер картинок
-src/pages/             index.astro (en, /), [locale]/index.astro (/uk/, /ru/) и эндпоинты сборки:
+src/layouts/Layout.astro   <head>, SEO, inline theme script
+src/styles/global.css  light/dark theme tokens and base styles
+src/lib/               links, version from the GitHub release, icon geometry, image rendering
+src/pages/             index.astro (en, /), [locale]/index.astro (/uk/, /ru/) and build-time endpoints:
                        og/[locale].png (1200×630), apple-touch-icon.png (180), favicon.svg, robots.txt
 ```
 
-`og/{en,uk,ru}.png`, `apple-touch-icon.png` и `favicon.svg` рисуются при сборке из тех же параметров, что и компонент `AppIcon`
-(`src/lib/icon.ts`): [satori](https://github.com/vercel/satori) строит SVG, [sharp](https://sharp.pixelplumbing.com) делает PNG.
-Бинарные файлы в репозитории не хранятся.
+`og/{en,uk,ru}.png`, `apple-touch-icon.png` and `favicon.svg` are drawn at build time from the same parameters as the
+`AppIcon` component (`src/lib/icon.ts`): [satori](https://github.com/vercel/satori) builds the SVG and
+[sharp](https://sharp.pixelplumbing.com) turns it into PNG. No binary files are stored in the repository.
 
-## Языки
+## Languages
 
-Три версии: английская (по умолчанию, `/`), украинская (`/uk/`) и русская (`/ru/`).
-Автоматического редиректа по языку браузера нет: язык переключается списком в шапке.
-В `<head>` каждой страницы стоят `canonical`, `hreflang` (en, uk, ru, x-default), `og:locale` и своя OG-картинка;
-в sitemap — альтернативные ссылки.
+There are three versions: English (the default, `/`), Ukrainian (`/uk/`) and Russian (`/ru/`).
+There is no automatic redirect based on the browser language; visitors switch language with the menu in the header.
+Every page has `canonical`, `hreflang` (en, uk, ru, x-default), `og:locale` and its own OG image in `<head>`,
+and the sitemap contains the alternate links.
 
-Чтобы поменять текст, правьте `src/content/<язык>.ts`. Структура `uk.ts` и `ru.ts` обязана совпадать с `en.ts`
-(проверяется TypeScript, `npx astro check`). Новый язык: добавьте файл копирайта, запись в `src/i18n.ts`
-(`LOCALES`, `LOCALE_META`) и локаль в `astro.config.mjs` (`i18n` и опции sitemap).
+To change a text, edit `src/content/<language>.ts`. The structure of `uk.ts` and `ru.ts` must match `en.ts`
+(TypeScript checks this, run `npx astro check`). To add a new language, add a copy file, an entry in `src/i18n.ts`
+(`LOCALES`, `LOCALE_META`) and the locale in `astro.config.mjs` (`i18n` and the sitemap options).
 
-## Версия приложения
+## App version
 
-В `Hero` строка меты показывает версию последнего релиза: при сборке запрашивается
-`api.github.com/repos/PesTospertnyj/rem_out/releases/latest`. Если запрос не удался, подставляется `1.0.0`.
-Чтобы не упереться в лимиты GitHub API на CI, можно задать переменную `GITHUB_TOKEN`.
-В браузере посетителя внешних запросов нет.
+The meta line in `Hero` shows the version of the latest release. At build time the site requests
+`api.github.com/repos/PesTospertnyj/rem_out/releases/latest`; if the request fails, it falls back to `1.0.0`.
+To avoid GitHub API rate limits on CI, you can set the `GITHUB_TOKEN` environment variable.
+The visitor's browser makes no external requests.
 
-Версия «замораживается» на момент сборки: после нового релиза приложения пересоберите сайт
-(Vercel → Deployments → Redeploy или deploy hook).
+The version is frozen at build time: after a new app release, rebuild the site
+(Vercel → Deployments → Redeploy, or a deploy hook).
 
-## Деплой на Vercel
+## Deploying to Vercel
 
-1. Vercel → **Add New… → Project → Import** этого репозитория.
-2. **Framework Preset: Astro**. Остальное по умолчанию (Build: `npm run build`, Output: `dist`). Адаптер не нужен.
+1. In Vercel, go to **Add New… → Project → Import** and select this repository.
+2. **Framework Preset: Astro**. Keep everything else at the defaults (Build: `npm run build`, Output: `dist`). No adapter is needed.
 3. Deploy.
 
-`vercel.json` только ставит `Cache-Control: immutable` на `/_astro/*`.
+`vercel.json` only sets `Cache-Control: immutable` on `/_astro/*`.
 
-Адрес сайта для canonical, Open Graph и sitemap берётся из переменных окружения:
-`SITE_URL` (например `https://remout.app`, если подключён свой домен), иначе `VERCEL_PROJECT_PRODUCTION_URL`
-(Vercel задаёт её сам), иначе `http://localhost:4321`.
+The site URL used for canonical links, Open Graph and the sitemap comes from environment variables:
+`SITE_URL` (for example `https://remout.app` if you attach a custom domain), otherwise `VERCEL_PROJECT_PRODUCTION_URL`
+(set by Vercel automatically), otherwise `http://localhost:4321`.
