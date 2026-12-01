@@ -1,12 +1,12 @@
 ---
 import AppIcon from './AppIcon.astro';
 import { getCopy } from '../i18n';
-import { REPO, RELEASES_LATEST } from '../lib/links';
-import { getVersion } from '../lib/release';
+import { REPO } from '../lib/links';
+import { getRelease } from '../lib/release';
 
 const t = getCopy(Astro.currentLocale);
 
-const version = await getVersion();
+const { version, dmgUrl } = await getRelease();
 const h = t.hero;
 ---
 
@@ -16,7 +16,7 @@ const h = t.hero;
     <h1>{h.titleStart} <span class="accent">{h.titleAccent}</span></h1>
     <p class="lead">{h.text}</p>
     <div class="actions">
-      <a class="btn big" href={RELEASES_LATEST}>
+      <a class="btn big" href={dmgUrl}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
         {h.download}
       </a>

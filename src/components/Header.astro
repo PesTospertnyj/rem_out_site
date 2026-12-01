@@ -3,9 +3,11 @@ import AppIcon from './AppIcon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitcher from './LangSwitcher.astro';
 import { getCopy } from '../i18n';
-import { REPO, RELEASES_LATEST } from '../lib/links';
+import { REPO } from '../lib/links';
+import { getRelease } from '../lib/release';
 
 const t = getCopy(Astro.currentLocale);
+const { dmgUrl } = await getRelease();
 ---
 
 <header>
@@ -21,7 +23,7 @@ const t = getCopy(Astro.currentLocale);
     </div>
     <LangSwitcher />
     <ThemeToggle />
-    <a class="btn" href={RELEASES_LATEST}>{t.nav.download}</a>
+    <a class="btn" href={dmgUrl}>{t.nav.download}</a>
   </nav>
 </header>
 
